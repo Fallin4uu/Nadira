@@ -138,6 +138,16 @@ h1 {
     transform: scale(0);
 }
 
+.teddy-hug img {
+    width: 100%;
+    border-radius: 20px;
+}
+
+/* Phones have no mouse, so the heart cursor would just sit in the corner */
+@media (hover: none) {
+    .custom-cursor { display: none; }
+}
+
 @keyframes gradientBG {
     0% { background-position: 0% 50%; }
     50% { background-position: 100% 50%; }
