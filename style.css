@@ -15,7 +15,7 @@ body {
     background-size: 400% 400%;
     animation: gradientBG 15s ease infinite;
     font-family: 'Arial Rounded MT Bold', Arial, sans-serif;
-    overflow: hidden;
+    overflow-x: hidden;
     position: relative;
 }
 
@@ -30,7 +30,19 @@ body {
     transition: transform 0.2s;
 }
 
+/* Phones have no mouse, so the pink dot would just sit in the corner */
+@media (hover: none) {
+    .cursor { display: none; }
+}
+
+.memory-img {
+    height: min(400px, 45vh);
+    max-width: 90vw;
+    object-fit: contain;
+}
+
 .container {
+    padding: 1rem;
     text-align: center;
     z-index: 1;
 }

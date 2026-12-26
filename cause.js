@@ -71,6 +71,7 @@ function displayNewReason() {
 
         // Check if we should transform the button
         if (currentReasonIndex === reasons.length) {
+            showEnding();
             gsap.to(shuffleButton, {
                 scale: 1.1,
                 duration: 0.5,
@@ -78,15 +79,6 @@ function displayNewReason() {
                 onComplete: () => {
                     shuffleButton.textContent = "Enter Our Storylane 💫";
                     shuffleButton.classList.add('story-mode');
-                    shuffleButton.addEventListener('click', () => {
-                        gsap.to('body', {
-                            opacity: 0,
-                            duration: 1,
-                            onComplete: () => {
-                                window.location.href = 'last.html'; // Replace with the actual URL of the next page
-                            }
-                        });
-                    });
                 }
             });
         }
@@ -98,10 +90,21 @@ function displayNewReason() {
             isTransitioning = false;
         }, 500);
     } else {
-        // Handle navigation to new page or section
-        window.location.href = "#storylane";
-        // Or trigger your next page functionality
+        // Every reason has been shown: fade out and open the memories page
+        gsap.to('body', {
+            opacity: 0,
+            duration: 1,
+            onComplete: () => {
+                window.location.href = 'last.html';
+            }
+        });
     }
+}
+
+// The teddy and the last line start hidden in cause.css; reveal them after the final reason
+function showEnding() {
+    gsap.to('.teddy-hug', { scale: 1, duration: 1, delay: 0.5, ease: "back.out(1.7)" });
+    gsap.to('.ending-text', { opacity: 1, y: 0, duration: 1, delay: 1 });
 }
 
 // Initialize button click
